@@ -2,9 +2,9 @@
 
 If you're adding constraints from within a UIView subclass, you should do it in the `updateConstraints` method. If you're adding constraints from within a UIViewController subclass, you should do it in the `updateViewConstraints` method. Don't forget to call `super` from both! Also note that these methods may be called more than once during the lifetime of the object, so you'll usually want to keep a BOOL flag that lets you know once you have done your initial constraint setup (e.g. something like `@property (nonatomic, assign) BOOL didSetupContraints;` which you set to YES after the first time through the method so that you don't add duplicate constraints if it is called again).
 
-### Using UIView+AutoLayout together with Interface Builder constraints
+### Using PureLayout together with Interface Builder constraints
 
-You may want to use a combination of an Interface Builder file (nib/xib/storyboard) that specifies some constraints along with additional constraints added in code using the UIView+AutoLayout API. In general, this is a fine way of doing things.
+You may want to use a combination of an Interface Builder file (nib/xib/storyboard) that specifies some constraints along with additional constraints added in code using the PureLayout API. In general, this is a fine way of doing things.
 
 Be aware that when using Xcode 5, you are allowed to have ambiguous layouts in Interface Builder, and at build time (without telling you) Xcode will automatically create and add in the necessary constraints to make your layout fully specified. This can cause problems for you at runtime if these auto-generated IB constraints end up conflicting with constraints you create and add in code.
 
