@@ -1,6 +1,9 @@
 ### Where to add constraints in code
 
-If you're adding constraints from within a UIView subclass, you should override the `-[UIView updateConstraints]` method. If you're adding constraints from within a UIViewController subclass, you override the `-[UIViewController updateViewConstraints]` method. Don't forget to call `super` from both! Also note that these methods may be called more than once during the lifetime of the object, so in order to prevent re-creating and adding duplicate constraints you should keep a BOOL flag that lets you know once you have done your initial constraint setup (e.g. `@property (nonatomic, assign) BOOL didSetupContraints;` which you set to YES after the first time through the method, and use to guard your constraint setup code: `if (!self.didSetupConstraints) { // setup initial constraints }`).
+If you're adding constraints from within a UIView subclass, you should override the `-[UIView updateConstraints]` method. If you're adding constraints from within a UIViewController subclass, you override the `-[UIViewController updateViewConstraints]` method. Don't forget to call `super` from both!
+
+Note that both updateConstraints methods may be called more than once during the lifetime of the object, so in order to prevent re-creating and adding duplicate constraints you should keep a BOOL flag that lets you know once you have done your initial constraint setup. For example, `@property (nonatomic, assign) BOOL didSetupContraints;` which you set to YES after the first time through the method, and use to guard your constraint setup code:
+`if (!self.didSetupConstraints) { // setup initial constraints }`).
 
 ### Using PureLayout together with Interface Builder constraints
 
