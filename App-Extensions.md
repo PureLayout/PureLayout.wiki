@@ -6,8 +6,8 @@ If you do not do this, you will see an error such as:
 
 To fix this:
 
-1. In Xcode, select your Project
-2. Choose the Target for your App Extension
+1. In Xcode, click on your Project
+2. Click on the Target for your App Extension
 3. Click **Build Settings**
 4. Find (or search) **Preprocessor Macros** under `Apple LLVM 6.0 - Preprocessing`
 5. For all build configurations (Debug & Release) add the macro: `PURELAYOUT_APP_EXTENSIONS=1`
