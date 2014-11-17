@@ -10,6 +10,6 @@ To fix this:
 2. Choose the Target for your App Extension
 3. Click **Build Settings**
 4. Find (or search) **Preprocessor Macros** under `Apple LLVM 6.0 - Preprocessing`
-5. For all build configurations (Debug & Release) add the macro `PURELAYOUT_APP_EXTENSIONS=1`
+5. For all build configurations (Debug & Release) add the macro: **`PURELAYOUT_APP_EXTENSIONS=1`**
 
 Now, when your App Extension target is selected, PureLayout will not use unavailable APIs.
