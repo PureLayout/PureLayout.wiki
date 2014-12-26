@@ -1,10 +1,30 @@
-When using PureLayout in an App Extension, you must define the preprocessor macro `PURELAYOUT_APP_EXTENSIONS` in the Build Settings of your App Extension's target to prevent usage of unavailable APIs.
+When using PureLayout in an App Extension, you must define the preprocessor macro `PURELAYOUT_APP_EXTENSIONS` to prevent usage of unavailable APIs.
 
 If you do not do this, you will see an error such as:
 
     'sharedApplication' is unavailable: not available on iOS (App Extension) - Use view controller based solutions where appropriate instead.
 
 To fix this:
+
+### If you're using CocoaPods
+
+You probably don't want to modify the `Pods` project (and the `Pods-PureLayout` target it contains) because it is regenerated every time you run `pod install`. Instead, you should use a `post_install` hook to have the preprocessor macro automatically added every time you run `pod install`.
+
+At the end of your `Podfile`, add the following `post_install` hook:
+
+    post_install do |installer_representation|
+      installer_representation.project.targets.each do |target|
+        if target.name == "Pods-PureLayout"
+          target.build_configurations.each do |config|
+            config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = ['$(inherited)', 'PURELAYOUT_APP_EXTENSIONS=1']
+          end
+        end
+      end
+    end
+
+The above `post_install` hook will define the macro `PURELAYOUT_APP_EXTENSIONS=1` for every build configuration on the `Pods-PureLayout` target.
+
+### If you've integrated the source code directly into your project
 
 1. In Xcode, click on your Project
 2. Click on the Target for your App Extension
