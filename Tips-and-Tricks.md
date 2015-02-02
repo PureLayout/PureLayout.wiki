@@ -35,7 +35,7 @@ To solve this issue, you'll need to create placeholder constraints for any ambig
 
 If you're having an issue with a constraint being broken due to a conflict (check your console output), one of the best ways to debug is to comment out constraints one-by-one in reverse order until the issue disappears. (Alternatively, you can comment all the constraints out and add them back in one-by-one until the issue appears.) This will help you isolate the particular constraint(s) that are causing the problem.
 
-Don't forget to use the `identifier` property of constraints to set a human-readable description string. This can help greatly when you have a bunch of constraints in conflict, and you can quickly figure out which ones are which. See the [iOS Demo 8](https://github.com/smileyborg/PureLayout/blob/master/Example/Example-iOS/Demos/ALiOSDemo8ViewController.m#L44) in the PureLayout Example project to see how these work.
+Don't forget to use the `identifier` property of constraints to set a human-readable description string. This can help greatly when you have a bunch of constraints in conflict, and you can quickly figure out which ones are which. See the [iOS Demo 8](https://github.com/smileyborg/PureLayout/blob/master/PureLayout/Example-iOS/Demos/ALiOSDemo8ViewController.m#L44) in the PureLayout Example project to see how these work.
 
 ### Using Auto Layout in table views
 
