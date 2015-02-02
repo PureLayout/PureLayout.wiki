@@ -1,6 +1,6 @@
 ### Getting started with PureLayout
 
-If you haven't checked it out already, start with the [Example project](https://github.com/smileyborg/PureLayout/tree/master/Example) in this repository. The example project covers all sorts of scenarios, from beginning to advanced usage of PureLayout and Auto Layout in general. Even if you feel comfortable with PureLayout, you'll probably learn something new by looking through these demos. Be sure to read through the comments and code in the [.m file for each demo](https://github.com/smileyborg/PureLayout/tree/master/Example/Example-iOS/Demos) as you run the project, and play with the existing code to try new things and make sure you understand what's going on.
+If you haven't checked it out already, start with the demos in the [Xcode project](https://github.com/smileyborg/PureLayout/tree/master/PureLayout) in this repository. The examples for iOS and OS X covers all sorts of scenarios, from beginning to advanced usage of PureLayout and Auto Layout in general. Even if you feel comfortable with PureLayout, you'll probably learn something new by looking through these demos. Be sure to read through the comments and code in the [.m file for each demo](https://github.com/smileyborg/PureLayout/tree/master/PureLayout/Example-iOS/Demos) as you run the project, and play with the existing code to try new things and make sure you understand what's going on.
 
 ### Where to add constraints in code
 
