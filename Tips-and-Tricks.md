@@ -15,12 +15,12 @@ Note that both updateConstraints methods may be called more than once during the
 
     // In the class implementation:
     - (void)updateConstraints {
-        [super updateConstraints];
         if (!self.didSetupConstraints) {
             // Do your initial constraint setup
             // ...
             self.didSetupConstraints = YES;
         }
+        [super updateConstraints];
     }
 
 ### Using PureLayout together with Interface Builder constraints
