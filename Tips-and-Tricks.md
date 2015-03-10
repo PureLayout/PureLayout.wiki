@@ -4,7 +4,7 @@ If you haven't checked it out already, start with the demos in the [Xcode projec
 
 ### Where to add constraints in code
 
-If you're adding constraints from within a UIView subclass, you should override the `-[UIView updateConstraints]` method. If you're adding constraints from within a UIViewController subclass, you override the `-[UIViewController updateViewConstraints]` method. Don't forget to call `super` from both!
+If you're adding constraints from within a UIView subclass, you should override the `-[UIView updateConstraints]` method. If you're adding constraints from within a UIViewController subclass, you override the `-[UIViewController updateViewConstraints]` method. You must call `super` from both, and you should call `super` **at the very end** of your implementation. (You may get a runtime crash if you call `super` before you change constraints on the view.)
 
 Note that both updateConstraints methods may be called more than once during the lifetime of the object (and frequently are called many times), so you need to avoid creating & adding duplicate constraints -- duplicate constraints will degrade performance and potentially cause other issues. You should keep a BOOL flag that lets you know once you have done your initial constraint setup. Here's an example of a typical implementation:
 
