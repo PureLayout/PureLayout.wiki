@@ -15,8 +15,8 @@ At the end of your `Podfile`, add the following `post_install` hook:
     post_install do |installer_representation|
       installer_representation.project.targets.each do |target|
         if target.name == "Pods-PureLayout"
-          target.build_configurations.each do |config|
-            config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = ['$(inherited)', 'PURELAYOUT_APP_EXTENSIONS=1']
+          target.build_configurations.each do |build_configuration|
+            build_configuration.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = ['$(inherited)', 'PURELAYOUT_APP_EXTENSIONS=1']
           end
         end
       end
