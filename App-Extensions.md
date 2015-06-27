@@ -12,17 +12,21 @@ You probably don't want to modify the `Pods` project (and the `Pods-PureLayout` 
 
 At the end of your `Podfile`, add the following `post_install` hook:
 
-    post_install do |installer_representation|
-      installer_representation.project.targets.each do |target|
-        if target.name == "Pods-PureLayout"
-          target.build_configurations.each do |build_configuration|
-            build_configuration.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = ['$(inherited)', 'PURELAYOUT_APP_EXTENSIONS=1']
-          end
+```
+post_install do |installer_representation|
+  installer_representation.project.targets.each do |target|
+    if target.name.end_with? "PureLayout"
+      target.build_configurations.each do |build_configuration|
+        if build_configuration.build_settings['APPLICATION_EXTENSION_API_ONLY'] == 'YES'
+          build_configuration.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = ['$(inherited)', 'PURELAYOUT_APP_EXTENSIONS=1']
         end
       end
     end
+  end
+end
+```
 
-The above `post_install` hook will define the macro `PURELAYOUT_APP_EXTENSIONS=1` for every build configuration on the `Pods-PureLayout` target.
+The above `post_install` hook will define the macro `PURELAYOUT_APP_EXTENSIONS=1` for every build configuration on all `PureLayout` targets in the generated `Pods` project that are used by App Extensions.
 
 ### If you've integrated the source code directly into your project
 
