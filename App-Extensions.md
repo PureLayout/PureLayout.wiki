@@ -14,6 +14,7 @@ At the end of your `Podfile`, add the following `post_install` hook:
 
 ```
 post_install do |installer_representation|
+  # NOTE: If you are using a CocoaPods version prior to 0.38, replace `pods_project` with `project` on the below line
   installer_representation.pods_project.targets.each do |target|
     if target.name.end_with? "PureLayout"
       target.build_configurations.each do |build_configuration|
