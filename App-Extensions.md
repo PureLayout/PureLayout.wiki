@@ -8,13 +8,13 @@ To fix this:
 
 ### If you're using CocoaPods
 
-You probably don't want to modify the `Pods` project (and the `Pods-PureLayout` target it contains) because it is regenerated every time you run `pod install`. Instead, you should use a `post_install` hook to have the preprocessor macro automatically added every time you run `pod install`.
+You probably don't want to modify the `Pods` project (and the `Pods-PureLayout` target it contains) manually because it is regenerated every time you run `pod install`. Instead, you should use a `post_install` hook to have the preprocessor macro automatically added every time you run `pod install`.
 
 At the end of your `Podfile`, add the following `post_install` hook:
 
 ```
 post_install do |installer_representation|
-  installer_representation.project.targets.each do |target|
+  installer_representation.pods_project.targets.each do |target|
     if target.name.end_with? "PureLayout"
       target.build_configurations.each do |build_configuration|
         if build_configuration.build_settings['APPLICATION_EXTENSION_API_ONLY'] == 'YES'
