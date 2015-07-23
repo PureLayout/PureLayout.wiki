@@ -12,7 +12,7 @@ You probably don't want to modify the `Pods` project (and the `Pods-PureLayout` 
 
 At the end of your `Podfile`, add the following `post_install` hook:
 
-```
+```ruby
 post_install do |installer_representation|
   # NOTE: If you are using a CocoaPods version prior to 0.38, replace `pods_project` with `project` on the below line
   installer_representation.pods_project.targets.each do |target|
