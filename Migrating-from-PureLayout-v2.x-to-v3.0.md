@@ -44,5 +44,14 @@ NSLayoutConstraint$2
 ## Removed APIs
 The APIs that were deprecated in PureLayout v2.0.0 have been removed entirely. See this section of the [v1.x to v2.0 Migration Guide](https://github.com/smileyborg/PureLayout/wiki/Migrating-from-PureLayout-v1.x-to-v2.0#deprecated-apis) for more details. You shouldn't have been using those anymore, right? :wink:
 
+## Nullability Annotations and Generics
+Upgrading from PureLayout v2.x to v3.0.0 may cause compilation errors or warnings with existing code due to the addition of nullability annotations and generics across the entire API. You should make the necessary fixes to your code.
+
+For example, because `view.superview` is an Optional type in Swift (nullable in Objective-C), you must convert that to a non-Optional type (e.g. using `!` to force unwrap) before using it with PureLayout:
+
+```swift
+view1.autoMatchDimension(.Width, toDimension: .Width, ofView: view1.superview!)
+```
+
 ## Other Changes
 None of the other changes in PureLayout v3.0.0 should require any changes to existing code using v2.x. However, take a look through the [v3.0.0 release notes](https://github.com/smileyborg/PureLayout/releases/tag/v3.0.0) to learn about the new APIs that you can adopt.
