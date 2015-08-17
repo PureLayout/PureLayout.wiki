@@ -19,7 +19,7 @@ Simply changes to the following with PureLayout v3.0.0:
 
 ### Easily Convert using Find & Replace
 ![](https://github.com/smileyborg/PureLayout/blob/master/Images/XcodeRegexFindReplaceScreenshot.png)
-You can use a global find & replace in Xcode with the following regular expression patterns to quickly make this change.
+You can use a global find & replace in Xcode with the following regular expression patterns to quickly & automatically convert older v2.x API calls to their new v3.0 versions.
 
 #### Objective-C
 **Find** Regex Pattern:
