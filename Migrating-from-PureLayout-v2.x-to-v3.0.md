@@ -34,7 +34,7 @@ $1NSLayoutConstraint$3
 #### Swift
 **Find** Regex Pattern:
 ```
-(UIView|NSView|ALView)(\w*\.\w*(autoCreateConstraintsWithoutInstalling|autoSetPriority|autoSetIdentifier)\w*\()
+(UIView|NSView|ALView)(\w*\.\w*(autoCreateConstraintsWithoutInstalling|autoSetPriority|autoSetIdentifier))
 ```
 **Replace** Regex Pattern:
 ```
