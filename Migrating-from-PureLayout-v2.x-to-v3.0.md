@@ -18,9 +18,8 @@ Simply changes to the following with PureLayout v3.0.0:
 ```
 
 ### Easily Convert using Find & Replace
-You can use a global find & replace in Xcode with the following regular expression patterns to quickly make this change.
-
 ![](https://github.com/smileyborg/PureLayout/blob/master/Images/XcodeRegexFindReplaceScreenshot.png)
+You can use a global find & replace in Xcode with the following regular expression patterns to quickly make this change.
 
 #### Objective-C
 Find Regex Pattern:
