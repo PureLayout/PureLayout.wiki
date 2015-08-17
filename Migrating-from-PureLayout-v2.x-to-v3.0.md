@@ -2,7 +2,7 @@
 PureLayout v3.0.0 is a major release, with new APIs, enhancements, and other changes. See the [release notes](https://github.com/smileyborg/PureLayout/releases/tag/v3.0.0) for an overview of changes.
 
 ## Moved APIs
-The most significant breaking change in PureLayout v3.0.0 is the move of the following class methods from their original home on `UIView`/`NSView` to their new home on `NSLayoutConstraint`:
+The most significant breaking change in PureLayout v3.0.0 is the move of the following class methods from their original location on `UIView`/`NSView` to their new location on `NSLayoutConstraint`:
 * `+[autoCreateConstraintsWithoutInstalling:]`
 * `+[autoSetPriority:forConstraints:]`
 * `+[autoSetIdentifier:forConstraints:]`
@@ -43,3 +43,6 @@ NSLayoutConstraint$2
 
 ## Removed APIs
 The APIs that were deprecated in PureLayout v2.0.0 have been removed entirely. You weren't using those anymore, right? :wink: See this section of the [v2.x Migration Guide](https://github.com/smileyborg/PureLayout/wiki/Migrating-from-PureLayout-v1.x-to-v2.0#deprecated-apis) for more details.
+
+## Other changes
+None of the other changes in PureLayout v3.0.0 should require any immediate changes to existing code using v2.x. However, take a look through the [release notes](https://github.com/smileyborg/PureLayout/releases/tag/v3.0.0) to learn about the new APIs that you can adopt.
