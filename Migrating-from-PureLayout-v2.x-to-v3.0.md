@@ -17,5 +17,17 @@ Simply changes to the following with PureLayout v3.0.0:
 [NSLayoutConstraint autoSetPriority:UILayoutPriorityDefaultHigh forConstraints:^{ /* ... */ }];
 ```
 
+You can use a global find & replace in Xcode with the following regular expression patterns to quickly make this change:
+
+Objective-C Find Regex:
+```
+(\[\s*)(UIView|NSView|ALView)(\s+(autoCreateConstraintsWithoutInstalling:|autoSetPriority:|autoSetIdentifier:))
+```
+Objective-C Replace Regex:
+```
+$1NSLayoutConstraint$3
+```
+
+
 ## Removed APIs
 The APIs that were deprecated in PureLayout v2.0.0 have been removed entirely. You weren't using those anymore, right? :wink: See this section of the [v2.x Migration Guide](https://github.com/smileyborg/PureLayout/wiki/Migrating-from-PureLayout-v1.x-to-v2.0#deprecated-apis) for more details.
