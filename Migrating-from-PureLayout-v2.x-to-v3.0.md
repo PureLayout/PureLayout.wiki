@@ -22,21 +22,21 @@ Simply changes to the following with PureLayout v3.0.0:
 You can use a global find & replace in Xcode with the following regular expression patterns to quickly make this change.
 
 #### Objective-C
-Find Regex Pattern:
+**Find** Regex Pattern:
 ```
 (\[\s*)(UIView|NSView|ALView)(\s+(autoCreateConstraintsWithoutInstalling|autoSetPriority|autoSetIdentifier):)
 ```
-Replace Regex Pattern:
+**Replace** Regex Pattern:
 ```
 $1NSLayoutConstraint$3
 ```
 
 #### Swift
-Find Regex Pattern:
+**Find** Regex Pattern:
 ```
 (UIView|NSView|ALView)(\w*\.\w*(autoCreateConstraintsWithoutInstalling|autoSetPriority|autoSetIdentifier)\w*\()
 ```
-Replace Regex Pattern:
+**Replace** Regex Pattern:
 ```
 NSLayoutConstraint$2
 ```
