@@ -23,6 +23,30 @@ Note that both updateConstraints methods may be called more than once during the
         [super updateConstraints];
     }
 
+### Batch-creating Constraints
+By default, when you call a PureLayout API that creates a constraint, PureLayout automatically activates (installs) that constraint for you. This is probably the behavior you want 95%+ of the time, which is why it's the default.
+
+If you want to create a constraint but **prevent** it from being automatically activated, you should use the PureLayout API:
+
+```
++[NSLayoutConstraint autoCreateConstraintsWithoutInstalling:]
+```
+
+You call this class method and pass a single block containing any code you want. The only thing different that will happen when the code within the block executes is that any constraints created by PureLayout will **not** be automatically activated; instead, when the block finishes executing, this method will return an array of all the constraints PureLayout created (but did not install) within the block. So you can easily batch-create a handful of related constraints, which you then store to use later. *Since the constraints aren't automatically activated, it is programmer error to create constraints this way but fail to store them to activate later on!*
+
+Now, that brings us to the following API:
+
+```
++[NSLayoutConstraint autoCreateAndInstallConstraints:]
+```
+
+At first glance, it may not be immediately clear why this API exists, since PureLayout automatically installs constraints by default. Here's why: when you place calls to PureLayout inside a block passed to the above API, there are two things that happen:
+
+1. The PureLayout constraints created inside of the block are all collected together into a single array and returned to you. (This is extremely convenient if you need a reference to multiple related constraints to store for later removal, etc.)
+1. All of the PureLayout constraints created inside of the block are activated simultaneously at the very end, in one large batch. This is often more efficient than activating each constraint one by one.
+
+Pro tip: you can even *nest* calls to the above APIs!
+
 ### Using PureLayout together with Interface Builder constraints
 
 You may want to use a combination of an Interface Builder file (nib/xib/storyboard) that specifies some constraints along with additional constraints added in code using the PureLayout API. In general, this is a fine way of doing things.
